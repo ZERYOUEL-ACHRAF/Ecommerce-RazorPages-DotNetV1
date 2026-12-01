@@ -1,0 +1,43 @@
+﻿@page
+@model WebApplication1.Pages.Produits.DeleteModel
+
+<style>
+    .carte-delete {
+        max-width: 500px;
+        margin: 30px auto;
+        padding: 25px;
+        background: #fff5f5;
+        border: 1px solid #f5c2c7;
+        border-radius: 8px;
+        font-family: Arial, sans-serif;
+    }
+
+    .btn-del {
+        background: #dc3545;
+        color: white;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .btn-retour {
+        background: #6c757d;
+        color: white;
+        padding: 10px 16px;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-left: 8px;
+    }
+</style>
+
+<div class="carte-delete">
+    <h2>Confirmer la suppression</h2>
+    <p>Voulez-vous vraiment supprimer le produit <strong>@Model.Produit.Nom</strong> (@Model.Produit.Prix.ToString("0.00") DH) ?</p>
+
+    <form method="post">
+        <input type="hidden" asp-for="Produit.Id" />
+        <button type="submit" class="btn-del">Oui, supprimer</button>
+        <a asp-page="Index" class="btn-retour">Annuler</a>
+    </form>
+</div>

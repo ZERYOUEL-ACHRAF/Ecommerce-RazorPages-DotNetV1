@@ -1,0 +1,87 @@
+﻿@page
+@model WebApplication1.Pages.Produits.EditModel
+
+<style>
+    .carte-form {
+        max-width: 500px;
+        margin: 30px auto;
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: Arial, sans-serif;
+    }
+
+    .champ-groupe {
+        margin-bottom: 15px;
+    }
+
+        .champ-groupe label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+    .champ-input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .erreur-texte {
+        color: #dc3545;
+        font-size: 13px;
+        display: block;
+        margin-top: 4px;
+    }
+
+    .btn-submit {
+        background: #fd7e14;
+        color: white;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .btn-retour {
+        background: #6c757d;
+        color: white;
+        padding: 10px 16px;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-left: 8px;
+    }
+</style>
+
+<div class="carte-form">
+    <h2>Modifier le produit</h2>
+
+    <form method="post">
+        <input type="hidden" asp-for="Produit.Id" />
+        <div asp-validation-summary="ModelOnly" class="erreur-texte"></div>
+
+        <div class="champ-groupe">
+            <label asp-for="Produit.Nom"></label>
+            <input asp-for="Produit.Nom" maxlength="30" required class="champ-input" />
+            <span asp-validation-for="Produit.Nom" class="erreur-texte"></span>
+        </div>
+
+        <div class="champ-groupe">
+            <label asp-for="Produit.Prix"></label>
+            <input asp-for="Produit.Prix" type="number" step="0.01" min="0.01" required class="champ-input" />
+            <span asp-validation-for="Produit.Prix" class="erreur-texte"></span>
+        </div>
+
+        <div class="champ-groupe">
+            <label asp-for="Produit.Stock"></label>
+            <input asp-for="Produit.Stock" type="number" min="0" max="10000" required class="champ-input" />
+            <span asp-validation-for="Produit.Stock" class="erreur-texte"></span>
+        </div>
+
+        <button type="submit" class="btn-submit">Mettre à jour</button>
+        <a asp-page="Index" class="btn-retour">Annuler</a>
+    </form>
+</div>

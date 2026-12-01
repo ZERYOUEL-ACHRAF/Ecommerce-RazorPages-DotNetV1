@@ -1,0 +1,51 @@
+﻿@page
+@model WebApplication1.Pages.Produits.DetailsModel
+
+<style>
+    .carte-details {
+        max-width: 500px;
+        margin: 30px auto;
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: Arial, sans-serif;
+    }
+
+    .ligne-info {
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .btn-edit {
+        background: #fd7e14;
+        color: white;
+        padding: 8px 14px;
+        text-decoration: none;
+        border-radius: 4px;
+        display: inline-block;
+        margin-top: 15px;
+    }
+
+    .btn-retour {
+        background: #6c757d;
+        color: white;
+        padding: 8px 14px;
+        text-decoration: none;
+        border-radius: 4px;
+        display: inline-block;
+        margin-top: 15px;
+        margin-left: 8px;
+    }
+</style>
+
+<div class="carte-details">
+    <h2>Détails du produit #@Model.Produit.Id</h2>
+
+    <div class="ligne-info"><strong>Nom :</strong> @Model.Produit.Nom</div>
+    <div class="ligne-info"><strong>Prix :</strong> @Model.Produit.Prix.ToString("0.00") DH</div>
+    <div class="ligne-info"><strong>Stock disponible :</strong> @Model.Produit.Stock unités</div>
+
+    <a asp-page="Edit" asp-route-id="@Model.Produit.Id" class="btn-edit">Modifier</a>
+    <a asp-page="Index" class="btn-retour">Retour à la liste</a>
+</div>

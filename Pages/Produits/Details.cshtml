@@ -1,51 +1,38 @@
 ﻿@page
 @model WebApplication1.Pages.Produits.DetailsModel
+@{
+    ViewData["Title"] = $"Admin - {Model.Produit.Nom}";
+}
 
-<style>
-    .carte-details {
-        max-width: 500px;
-        margin: 30px auto;
-        padding: 25px;
-        background: #fff;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        font-family: Arial, sans-serif;
-    }
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="carte-blanche p-4">
+            <h1 class="h4 fw-bold mb-3">Détails du produit #@Model.Produit.Id</h1>
 
-    .ligne-info {
-        padding: 10px 0;
-        border-bottom: 1px solid #eee;
-    }
+            <dl class="row mb-4">
+                <dt class="col-sm-4">Nom</dt>
+                <dd class="col-sm-8">@Model.Produit.Nom</dd>
 
-    .btn-edit {
-        background: #fd7e14;
-        color: white;
-        padding: 8px 14px;
-        text-decoration: none;
-        border-radius: 4px;
-        display: inline-block;
-        margin-top: 15px;
-    }
+                <dt class="col-sm-4">Catégorie</dt>
+                <dd class="col-sm-8">@Model.Produit.Categorie</dd>
 
-    .btn-retour {
-        background: #6c757d;
-        color: white;
-        padding: 8px 14px;
-        text-decoration: none;
-        border-radius: 4px;
-        display: inline-block;
-        margin-top: 15px;
-        margin-left: 8px;
-    }
-</style>
+                <dt class="col-sm-4">Prix</dt>
+                <dd class="col-sm-8">@Model.Produit.Prix.ToString("0.00") DH</dd>
 
-<div class="carte-details">
-    <h2>Détails du produit #@Model.Produit.Id</h2>
+                <dt class="col-sm-4">Stock</dt>
+                <dd class="col-sm-8">@Model.Produit.Stock unités</dd>
 
-    <div class="ligne-info"><strong>Nom :</strong> @Model.Produit.Nom</div>
-    <div class="ligne-info"><strong>Prix :</strong> @Model.Produit.Prix.ToString("0.00") DH</div>
-    <div class="ligne-info"><strong>Stock disponible :</strong> @Model.Produit.Stock unités</div>
+                <dt class="col-sm-4">Description</dt>
+                <dd class="col-sm-8">@(Model.Produit.Description ?? "-")</dd>
 
-    <a asp-page="Edit" asp-route-id="@Model.Produit.Id" class="btn-edit">Modifier</a>
-    <a asp-page="Index" class="btn-retour">Retour à la liste</a>
+                <dt class="col-sm-4">Image URL</dt>
+                <dd class="col-sm-8">@(Model.Produit.ImageUrl ?? "-")</dd>
+            </dl>
+
+            <div class="d-flex gap-2">
+                <a asp-page="Edit" asp-route-id="@Model.Produit.Id" class="btn btn-warning fw-semibold">Modifier</a>
+                <a asp-page="Index" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </div>
+    </div>
 </div>

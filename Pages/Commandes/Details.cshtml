@@ -1,0 +1,67 @@
+@page "{id:int?}"
+@model WebApplication1.Pages.Commandes.DetailsModel
+@{
+    ViewData["Title"] = $"Commande {Model.Commande.NumeroCommande}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold mb-0">Commande @Model.Commande.NumeroCommande</h1>
+    <a asp-page="/Commandes/Index" class="btn btn-outline-secondary btn-sm">&larr; Toutes mes commandes</a>
+</div>
+
+<div class="carte-blanche p-4">
+    <div class="row g-3 border-bottom pb-3 mb-4">
+        <div class="col-md-4">
+            <div class="small text-muted">Date de commande</div>
+            <strong>@Model.Commande.DateCommande.ToLocalTime().ToString("dd/MM/yyyy à HH:mm")</strong>
+        </div>
+        <div class="col-md-4">
+            <div class="small text-muted">Adresse de livraison</div>
+            <strong>@Model.Commande.AdresseLivraison</strong>
+        </div>
+        <div class="col-md-4">
+            <div class="small text-muted">Statut</div>
+            <span class="badge bg-success">@Model.Commande.Statut</span>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th class="text-end">Prix unitaire</th>
+                    <th class="text-center">Quantité</th>
+                    <th class="text-end">Sous-total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ligne in Model.Commande.Lignes)
+                {
+                    <tr>
+                        <td><strong>@ligne.NomProduit</strong></td>
+                        <td class="text-end">@ligne.PrixUnitaire.ToString("0.00") DH</td>
+                        <td class="text-center">@ligne.Quantite</td>
+                        <td class="text-end fw-semibold">@ligne.CalculerSousTotal().ToString("0.00") DH</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" class="text-end">Sous-total articles :</td>
+                    <td class="text-end">@Model.Commande.CalculerSousTotalArticles().ToString("0.00") DH</td>
+                </tr>
+                <tr>
+                    <td colspan="3" class="text-end">Frais de livraison :</td>
+                    <td class="text-end">
+                        @(Model.Commande.FraisLivraison == 0 ? "Gratuite" : $"{Model.Commande.FraisLivraison:0.00} DH")
+                    </td>
+                </tr>
+                <tr class="table-light">
+                    <td colspan="3" class="text-end fw-bold fs-5">Total :</td>
+                    <td class="text-end fw-bold fs-5">@Model.Commande.Total.ToString("0.00") DH</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>

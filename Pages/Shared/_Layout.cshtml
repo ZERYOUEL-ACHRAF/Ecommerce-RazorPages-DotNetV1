@@ -1,0 +1,123 @@
+﻿@inject WebApplication1.Services.Interfaces.IPanierService PanierService
+@inject WebApplication1.Services.Interfaces.IClientService ClientService
+@inject WebApplication1.Services.Interfaces.IProduitCatalogueService CatalogueService
+@{
+    var nombreArticles = PanierService.ObtenirNombreArticles();
+    var clientPrenom = ClientService.ObtenirPrenomClientConnecte();
+    var estConnecte = ClientService.ObtenirClientConnecteId().HasValue;
+    var categories = await CatalogueService.ObtenirCategoriesAsync();
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ShopILISI</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebApplication1.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <div class="amazon-topbar">
+            <div class="container amazon-topbar-inner">
+                <a class="amazon-logo" asp-page="/Index">
+                    Shop<span>ILISI</span>.ma
+                </a>
+
+                <div class="amazon-nav-box d-none d-md-block">
+                    <span class="amazon-nav-sub">Livraison vers</span>
+                    <span class="amazon-nav-main">Maroc</span>
+                </div>
+
+                <form method="get" asp-page="/Index" class="amazon-search-form">
+                    <select name="Categorie" class="amazon-search-select" aria-label="Catégorie">
+                        <option value="">Toutes catégories</option>
+                        @foreach (var cat in categories)
+                        {
+                            <option value="@cat">@cat</option>
+                        }
+                    </select>
+                    <input type="text" name="SearchNom" class="amazon-search-input" placeholder="Rechercher un produit..." />
+                    <button type="submit" class="amazon-search-btn">Rechercher</button>
+                </form>
+
+                @if (estConnecte)
+                {
+                    <a class="amazon-nav-box" asp-page="/Client/Compte">
+                        <span class="amazon-nav-sub">Bonjour, @(clientPrenom ?? "Client")</span>
+                        <span class="amazon-nav-main">Mon Compte</span>
+                    </a>
+                }
+                else
+                {
+                    <a class="amazon-nav-box" asp-page="/Client/Connexion">
+                        <span class="amazon-nav-sub">Bonjour, Identifiez-vous</span>
+                        <span class="amazon-nav-main">Compte client</span>
+                    </a>
+                }
+
+                <a class="amazon-nav-box" asp-page="/Commandes/Index">
+                    <span class="amazon-nav-sub">Suivi &amp; Achats</span>
+                    <span class="amazon-nav-main">Commandes</span>
+                </a>
+
+                <a class="amazon-cart-link" asp-page="/Panier/Index">
+                    <span>Panier</span>
+                    <span class="amazon-cart-badge">@nombreArticles</span>
+                </a>
+            </div>
+        </div>
+
+        <nav class="amazon-subnav">
+            <div class="container amazon-subnav-inner">
+                <div class="amazon-subnav-links">
+                    <a asp-page="/Index">Toutes les offres</a>
+                    @foreach (var cat in categories)
+                    {
+                        <a asp-page="/Index" asp-route-Categorie="@cat">@cat</a>
+                    }
+                </div>
+                <div class="amazon-subnav-links">
+                    <a class="admin-pill" asp-page="/Produits/Index">Admin : Produits</a>
+                    <a class="admin-pill" asp-page="/Admin/Commandes">Admin : Commandes</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container py-4">
+        @if (TempData["FlashSucces"] is string msgSucces && !string.IsNullOrWhiteSpace(msgSucces))
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @msgSucces
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+            </div>
+        }
+        @if (TempData["FlashErreur"] is string msgErreur && !string.IsNullOrWhiteSpace(msgErreur))
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @msgErreur
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+            </div>
+        }
+
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container d-flex justify-content-between flex-wrap">
+            <span>&copy; 2026 - ShopILISI E-Commerce (ASP.NET Core Razor Pages &bull; Larman GRASP &amp; SOLID)</span>
+            <a asp-page="/Privacy" class="text-light text-decoration-none">Confidentialité</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

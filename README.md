@@ -1,12 +1,5 @@
 ﻿# Gestion de Catalogue E-Commerce — ASP.NET Core Razor Pages
 
-* **Filière :** 2e année ILISI — FSTM
-* **Module :** Technologies .NET
-* **Encadrant :** Pr. El Bouziri
-* **Réalisé par :** ZERYOUEL Achraf
-* **Dépôt GitHub :** https://github.com/ZERYOUEL-ACHRAF/Ecommerce-RazorPages-DotNetV1
-
-## Architecture du projet
 Application web développée en **ASP.NET Core 6.0 (Razor Pages sans contrôleur)** avec **Entity Framework Core 6.0.36** (approche *Code-First* vers SQL Server) et une interface en **HTML5 / CSS3 pur** (sans JavaScript).
 
 ### Fichiers présents dans ce dépôt (aperçu de l'architecture)

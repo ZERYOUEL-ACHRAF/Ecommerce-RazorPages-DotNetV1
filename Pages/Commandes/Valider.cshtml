@@ -1,0 +1,70 @@
+@page
+@model WebApplication1.Pages.Commandes.ValiderModel
+@{
+    ViewData["Title"] = "Valider ma commande";
+}
+
+<h1 class="h3 fw-bold mb-4">Finaliser votre commande</h1>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="carte-blanche p-4 mb-4">
+            <h2 class="h5 fw-bold mb-3">1. Adresse de livraison</h2>
+            <p class="small text-muted mb-3">Destinataire : <strong>@Model.NomClient</strong></p>
+
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="AdresseLivraison" class="form-label fw-semibold"></label>
+                    <input asp-for="AdresseLivraison" class="form-control" />
+                    <span asp-validation-for="AdresseLivraison" class="text-danger small"></span>
+                </div>
+
+                <h2 class="h5 fw-bold mt-4 mb-3">2. Articles commandés</h2>
+                <ul class="list-group list-group-flush mb-4">
+                    @foreach (var ligne in Model.Panier.Lignes)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <div>
+                                <strong>@ligne.NomProduit</strong>
+                                <div class="small text-muted">Quantité : @ligne.Quantite &times; @ligne.PrixUnitaire.ToString("0.00") DH</div>
+                            </div>
+                            <span class="fw-semibold">@ligne.CalculerSousTotal().ToString("0.00") DH</span>
+                        </li>
+                    }
+                </ul>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-amazon-primary px-4 py-2 fw-semibold">
+                        Confirmer et commander (@Model.TotalGlobal.ToString("0.00") DH)
+                    </button>
+                    <a asp-page="/Panier/Index" class="btn btn-outline-secondary py-2">Retour au panier</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="carte-blanche p-4">
+            <h2 class="h5 fw-bold mb-3">Récapitulatif de la commande</h2>
+            <div class="d-flex justify-content-between mb-2">
+                <span>Sous-total (@Model.Panier.CalculerNombreArticles() articles) :</span>
+                <span>@Model.Panier.CalculerTotal().ToString("0.00") DH</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+                <span>Frais de livraison :</span>
+                <span class="@(Model.FraisLivraison == 0 ? "text-success fw-semibold" : "")">@Model.LibelleLivraison</span>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-bold">Total à payer :</span>
+                <span class="fs-4 fw-bold text-dark">@Model.TotalGlobal.ToString("0.00") DH</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

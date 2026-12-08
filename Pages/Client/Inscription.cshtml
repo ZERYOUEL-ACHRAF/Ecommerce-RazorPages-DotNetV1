@@ -1,0 +1,68 @@
+@page
+@model WebApplication1.Pages.Client.InscriptionModel
+@{
+    ViewData["Title"] = "Créer un compte Client";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="carte-blanche p-4">
+            <h1 class="h4 fw-bold mb-3">Créer un compte client</h1>
+
+            <form method="post">
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="NomComplet" class="form-label fw-semibold"></label>
+                    <input asp-for="NomComplet" class="form-control" placeholder="Ex: Yassine Bennani" />
+                    <span asp-validation-for="NomComplet" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold"></label>
+                    <input asp-for="Email" class="form-control" placeholder="exemple@domaine.ma" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-sm-6">
+                        <label asp-for="MotDePasse" class="form-label fw-semibold"></label>
+                        <input asp-for="MotDePasse" class="form-control" />
+                        <span asp-validation-for="MotDePasse" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="ConfirmationMotDePasse" class="form-label fw-semibold"></label>
+                        <input asp-for="ConfirmationMotDePasse" class="form-control" />
+                        <span asp-validation-for="ConfirmationMotDePasse" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="AdresseLivraison" class="form-label fw-semibold"></label>
+                    <input asp-for="AdresseLivraison" class="form-control" placeholder="Rue, Ville, Maroc" />
+                    <span asp-validation-for="AdresseLivraison" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Telephone" class="form-label fw-semibold"></label>
+                    <input asp-for="Telephone" class="form-control" placeholder="06..." />
+                    <span asp-validation-for="Telephone" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-amazon-primary w-100 py-2 fw-semibold">
+                    Créer mon compte
+                </button>
+            </form>
+
+            <div class="text-center border-top pt-3 mt-3">
+                <span class="small text-muted">Vous avez déjà un compte ?</span>
+                <a asp-page="/Client/Connexion" asp-route-ReturnUrl="@Model.ReturnUrl" class="ms-1 fw-semibold">Se connecter</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

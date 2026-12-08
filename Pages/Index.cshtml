@@ -1,0 +1,147 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Boutique Client";
+}
+
+@if (!Model.EstFiltreActif)
+{
+    <section class="vitrine-bannieres mb-4">
+        <a asp-page="/Index" class="banniere-carte banniere-orange">
+            <span class="banniere-tag">Nouveau client</span>
+            <h3>Livraison gratuite sur la première commande</h3>
+            <p>Ou dès 500 DH d'achats sur tout le catalogue</p>
+        </a>
+        <a asp-page="/Index" asp-route-Categorie="High-Tech" class="banniere-carte banniere-sombre">
+            <span class="banniere-tag">High-Tech</span>
+            <h3>Tendances &amp; Équipements Pro</h3>
+            <p>Casques, claviers mécaniques et montres connectées</p>
+        </a>
+        <a asp-page="/Index" asp-route-Categorie="Mode" class="banniere-carte banniere-rouge">
+            <span class="banniere-tag">Mode &amp; Saison</span>
+            <h3>Sélection Mode festive</h3>
+            <p>Vestes d'hiver et chaussures running à prix doux</p>
+        </a>
+        <a asp-page="/Index" asp-route-Categorie="Maison & Cuisine" class="banniere-carte banniere-vert">
+            <span class="banniere-tag">Maison &amp; Cuisine</span>
+            <h3>Essentiels cosy &amp; bureau</h3>
+            <p>Services à thé, lampes LED et accessoires pratiques</p>
+        </a>
+    </section>
+}
+
+<section class="carte-blanche p-3 mb-4">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label asp-for="SearchNom" class="form-label fw-semibold mb-1">Rechercher un article</label>
+            <input asp-for="SearchNom" class="form-control" placeholder="Nom, catégorie ou description..." />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Categorie" class="form-label fw-semibold mb-1">Catégorie</label>
+            <select asp-for="Categorie" class="form-select">
+                <option value="">Toutes nos catégories</option>
+                @foreach (var cat in Model.Categories)
+                {
+                    <option value="@cat">@cat</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="PrixMax" class="form-label fw-semibold mb-1">Prix max (DH)</label>
+            <input asp-for="PrixMax" type="number" step="0.01" min="0" class="form-control" placeholder="Ex: 500" />
+        </div>
+        <div class="col-md-3 d-flex align-items-center justify-content-between gap-2 pt-2">
+            <div class="form-check">
+                <input asp-for="UniquementEnStock" class="form-check-input" />
+                <label asp-for="UniquementEnStock" class="form-check-label">En stock</label>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-amazon-primary">Filtrer</button>
+                <a asp-page="/Index" class="btn btn-outline-secondary">Tout voir</a>
+            </div>
+        </div>
+    </form>
+</section>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0 fw-bold">
+        @(string.IsNullOrWhiteSpace(Model.Categorie) ? "Catalogue Boutique" : $"Catégorie : {Model.Categorie}")
+    </h2>
+    <span class="text-muted small">@Model.Produits.Count produit(s) affiché(s)</span>
+</div>
+
+@if (!Model.Produits.Any())
+{
+    <div class="carte-blanche p-5 text-center">
+        <h4 class="mb-2">Aucun produit ne correspond à votre recherche</h4>
+        <p class="text-muted mb-3">Essayez de modifier vos filtres ou explorez tout le catalogue.</p>
+        <a asp-page="/Index" class="btn btn-amazon-primary">Réinitialiser les filtres</a>
+    </div>
+}
+else
+{
+    <div class="grille-produits">
+        @foreach (var produit in Model.Produits)
+        {
+            var imageSrc = string.IsNullOrWhiteSpace(produit.ImageUrl) ? "/images/products/default.svg" : produit.ImageUrl;
+            <article class="carte-produit">
+                <a asp-page="/Boutique/Details" asp-route-id="@produit.Id" class="carte-produit-image-lien">
+                    <img src="@imageSrc" alt="@produit.Nom" class="carte-produit-image" />
+                </a>
+                <div class="carte-produit-corps">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="badge-categorie">@produit.Categorie</span>
+                        @if (produit.Stock > 5)
+                        {
+                            <span class="badge-stock-ok">En stock (@produit.Stock)</span>
+                        }
+                        else if (produit.Stock > 0)
+                        {
+                            <span class="badge-stock-limite">Plus que @produit.Stock !</span>
+                        }
+                        else
+                        {
+                            <span class="badge-stock-rupture">Rupture</span>
+                        }
+                    </div>
+
+                    <h3 class="carte-produit-titre">
+                        <a asp-page="/Boutique/Details" asp-route-id="@produit.Id">@produit.Nom</a>
+                    </h3>
+
+                    <p class="carte-produit-desc">
+                        @(string.IsNullOrWhiteSpace(produit.Description) ? "Produit sélectionné pour sa qualité et sa fiabilité." : produit.Description)
+                    </p>
+
+                    <div class="carte-produit-pied">
+                        <div class="prix-produit">@produit.Prix.ToString("0.00") <span>DH</span></div>
+
+                        <div class="d-flex gap-2 mt-2">
+                            <a asp-page="/Boutique/Details" asp-route-id="@produit.Id" class="btn btn-sm btn-outline-dark flex-shrink-0">
+                                Détails
+                            </a>
+                            @if (produit.EstDisponible())
+                            {
+                                <form method="post" asp-page-handler="AjouterAuPanier" class="flex-grow-1">
+                                    <input type="hidden" name="produitId" value="@produit.Id" />
+                                    <input type="hidden" name="quantite" value="1" />
+                                    <input type="hidden" name="SearchNom" value="@Model.SearchNom" />
+                                    <input type="hidden" name="Categorie" value="@Model.Categorie" />
+                                    <input type="hidden" name="PrixMax" value="@Model.PrixMax" />
+                                    <input type="hidden" name="UniquementEnStock" value="@Model.UniquementEnStock" />
+                                    <button type="submit" class="btn btn-sm btn-amazon-primary w-100">
+                                        + Ajouter au panier
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-sm btn-secondary w-100" disabled>Indisponible</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+}

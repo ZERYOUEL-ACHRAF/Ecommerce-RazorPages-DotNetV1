@@ -1,0 +1,50 @@
+@page
+@model WebApplication1.Pages.Client.ConnexionModel
+@{
+    ViewData["Title"] = "Connexion Client";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="carte-blanche p-4">
+            <h1 class="h4 fw-bold mb-3">Identifier votre compte client</h1>
+
+            <form method="post">
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold"></label>
+                    <input asp-for="Email" class="form-control" placeholder="exemple@domaine.ma" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="MotDePasse" class="form-label fw-semibold"></label>
+                    <input asp-for="MotDePasse" class="form-control" />
+                    <span asp-validation-for="MotDePasse" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-amazon-primary w-100 py-2 fw-semibold">
+                    Se connecter
+                </button>
+            </form>
+
+            <div class="alert alert-light border mt-3 mb-3 small">
+                <strong>Compte démo pré-enregistré :</strong><br />
+                E-mail : <code>client@shop.ma</code> &bull; Mot de passe : <code>Client123!</code>
+            </div>
+
+            <div class="text-center border-top pt-3">
+                <span class="small text-muted">Nouveau client ?</span><br />
+                <a asp-page="/Client/Inscription" asp-route-ReturnUrl="@Model.ReturnUrl" class="btn btn-outline-dark btn-sm mt-2 w-100">
+                    Créer votre compte client
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

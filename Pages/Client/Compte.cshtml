@@ -1,0 +1,57 @@
+@page
+@model WebApplication1.Pages.Client.CompteModel
+@{
+    ViewData["Title"] = "Mon Compte Client";
+}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="carte-blanche p-4">
+            <h2 class="h5 fw-bold mb-3">Mon Espace Client</h2>
+            <p class="mb-1"><strong>E-mail :</strong> @Model.Email</p>
+            <p class="mb-1"><strong>Membre depuis :</strong> @Model.DateCreation.ToLocalTime().ToString("dd/MM/yyyy")</p>
+            <p class="mb-3"><strong>Commandes passées :</strong> @Model.NombreCommandes</p>
+
+            <div class="d-grid gap-2">
+                <a asp-page="/Commandes/Index" class="btn btn-outline-dark btn-sm">Voir mes commandes</a>
+                <a asp-page="/Panier/Index" class="btn btn-outline-primary btn-sm">Consulter mon panier</a>
+                <form method="post" asp-page="/Client/Deconnexion">
+                    <button type="submit" class="btn btn-outline-danger btn-sm w-100">Se déconnecter</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="carte-blanche p-4">
+            <h2 class="h5 fw-bold mb-3">Informations personnelles &amp; Livraison</h2>
+            <form method="post" asp-page-handler="MettreAJour">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="NomComplet" class="form-label fw-semibold"></label>
+                    <input asp-for="NomComplet" class="form-control" />
+                    <span asp-validation-for="NomComplet" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="AdresseLivraison" class="form-label fw-semibold"></label>
+                    <input asp-for="AdresseLivraison" class="form-control" />
+                    <span asp-validation-for="AdresseLivraison" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Telephone" class="form-label fw-semibold"></label>
+                    <input asp-for="Telephone" class="form-control" />
+                    <span asp-validation-for="Telephone" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-amazon-primary">Enregistrer les modifications</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

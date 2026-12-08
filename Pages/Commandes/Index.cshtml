@@ -1,0 +1,44 @@
+@page
+@model WebApplication1.Pages.Commandes.IndexModel
+@{
+    ViewData["Title"] = "Mes Commandes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold mb-0">Mes Commandes</h1>
+    <a asp-page="/Index" class="btn btn-outline-secondary btn-sm">&larr; Retour à la boutique</a>
+</div>
+
+@if (!Model.Commandes.Any())
+{
+    <div class="carte-blanche p-5 text-center">
+        <h3 class="h5 mb-2">Vous n'avez pas encore passé de commande.</h3>
+        <p class="text-muted mb-3">Profitez de la livraison gratuite sur votre première commande !</p>
+        <a asp-page="/Index" class="btn btn-amazon-primary">Commencer mes achats</a>
+    </div>
+}
+else
+{
+    <div class="d-flex flex-column gap-3">
+        @foreach (var cmd in Model.Commandes)
+        {
+            <div class="carte-blanche p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-2 mb-3 gap-2">
+                    <div>
+                        <span class="small text-muted">Commande</span>
+                        <strong class="ms-1">@cmd.NumeroCommande</strong>
+                        <span class="text-muted ms-2 small">du @cmd.DateCommande.ToLocalTime().ToString("dd/MM/yyyy à HH:mm")</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="badge bg-info text-dark">@cmd.Statut</span>
+                        <strong>Total : @cmd.Total.ToString("0.00") DH</strong>
+                        <a asp-page="/Commandes/Details" asp-route-id="@cmd.Id" class="btn btn-sm btn-outline-dark">Détails</a>
+                    </div>
+                </div>
+                <div class="small text-muted">
+                    Livraison à : <strong>@cmd.AdresseLivraison</strong> &bull; @cmd.Lignes.Sum(l => l.Quantite) article(s)
+                </div>
+            </div>
+        }
+    </div>
+}

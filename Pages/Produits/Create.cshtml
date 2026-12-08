@@ -1,86 +1,62 @@
 ﻿@page
 @model WebApplication1.Pages.Produits.CreateModel
+@{
+    ViewData["Title"] = "Ajouter un produit";
+}
 
-<style>
-    .carte-form {
-        max-width: 500px;
-        margin: 30px auto;
-        padding: 25px;
-        background: #fff;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        font-family: Arial, sans-serif;
-    }
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="carte-blanche p-4">
+            <h1 class="h4 fw-bold mb-3">Ajouter un produit</h1>
 
-    .champ-groupe {
-        margin-bottom: 15px;
-    }
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
 
-        .champ-groupe label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
+                <div class="mb-3">
+                    <label asp-for="Produit.Nom" class="form-label fw-semibold"></label>
+                    <input asp-for="Produit.Nom" maxlength="30" required class="form-control" placeholder="Maximum 30 caractères" />
+                    <span asp-validation-for="Produit.Nom" class="text-danger small"></span>
+                </div>
 
-    .champ-input {
-        width: 100%;
-        padding: 8px;
-        border: 1px solid #ccc;
-        border-radius: 4px;
-        box-sizing: border-box;
-    }
+                <div class="row g-2 mb-3">
+                    <div class="col-sm-6">
+                        <label asp-for="Produit.Categorie" class="form-label fw-semibold"></label>
+                        <input asp-for="Produit.Categorie" maxlength="40" required class="form-control" placeholder="Ex: High-Tech" />
+                        <span asp-validation-for="Produit.Categorie" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-3">
+                        <label asp-for="Produit.Prix" class="form-label fw-semibold"></label>
+                        <input asp-for="Produit.Prix" type="number" step="0.01" min="0.01" required class="form-control" />
+                        <span asp-validation-for="Produit.Prix" class="text-danger small"></span>
+                    </div>
+                    <div class="col-sm-3">
+                        <label asp-for="Produit.Stock" class="form-label fw-semibold"></label>
+                        <input asp-for="Produit.Stock" type="number" min="0" max="10000" required class="form-control" />
+                        <span asp-validation-for="Produit.Stock" class="text-danger small"></span>
+                    </div>
+                </div>
 
-    .erreur-texte {
-        color: #dc3545;
-        font-size: 13px;
-        display: block;
-        margin-top: 4px;
-    }
+                <div class="mb-3">
+                    <label asp-for="Produit.Description" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Produit.Description" rows="3" maxlength="300" class="form-control" placeholder="Description affichée dans la boutique client"></textarea>
+                    <span asp-validation-for="Produit.Description" class="text-danger small"></span>
+                </div>
 
-    .btn-submit {
-        background: #198754;
-        color: white;
-        padding: 10px 16px;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-    }
+                <div class="mb-3">
+                    <label asp-for="Produit.ImageUrl" class="form-label fw-semibold"></label>
+                    <input asp-for="Produit.ImageUrl" maxlength="300" class="form-control" placeholder="/images/products/default.svg (optionnel)" />
+                    <span asp-validation-for="Produit.ImageUrl" class="text-danger small"></span>
+                </div>
 
-    .btn-retour {
-        background: #6c757d;
-        color: white;
-        padding: 10px 16px;
-        text-decoration: none;
-        border-radius: 4px;
-        margin-left: 8px;
-    }
-</style>
-
-<div class="carte-form">
-    <h2>Ajouter un produit</h2>
-
-    <form method="post">
-        <div asp-validation-summary="ModelOnly" class="erreur-texte"></div>
-
-        <div class="champ-groupe">
-            <label asp-for="Produit.Nom"></label>
-            <input asp-for="Produit.Nom" maxlength="30" required class="champ-input" placeholder="Maximum 30 caractères" />
-            <span asp-validation-for="Produit.Nom" class="erreur-texte"></span>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">Enregistrer</button>
+                    <a asp-page="Index" class="btn btn-secondary">Annuler</a>
+                </div>
+            </form>
         </div>
-
-        <div class="champ-groupe">
-            <label asp-for="Produit.Prix"></label>
-            <input asp-for="Produit.Prix" type="number" step="0.01" min="0.01" required class="champ-input" />
-            <span asp-validation-for="Produit.Prix" class="erreur-texte"></span>
-        </div>
-
-        <div class="champ-groupe">
-            <label asp-for="Produit.Stock"></label>
-            <input asp-for="Produit.Stock" type="number" min="0" max="10000" required class="champ-input" />
-            <span asp-validation-for="Produit.Stock" class="erreur-texte"></span>
-        </div>
-
-        <button type="submit" class="btn-submit">Enregistrer</button>
-        <a asp-page="Index" class="btn-retour">Annuler</a>
-    </form>
+    </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

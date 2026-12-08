@@ -1,0 +1,76 @@
+@page "{id:int?}"
+@model WebApplication1.Pages.Boutique.DetailsModel
+@{
+    ViewData["Title"] = Model.Produit.Nom;
+    var imageSrc = string.IsNullOrWhiteSpace(Model.Produit.ImageUrl) ? "/images/products/default.svg" : Model.Produit.ImageUrl;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-page="/Index">Boutique</a></li>
+        <li class="breadcrumb-item">
+            <a asp-page="/Index" asp-route-Categorie="@Model.Produit.Categorie">@Model.Produit.Categorie</a>
+        </li>
+        <li class="breadcrumb-item active">@Model.Produit.Nom</li>
+    </ol>
+</nav>
+
+<div class="carte-blanche p-4">
+    <div class="row g-4 align-items-center">
+        <div class="col-md-5 text-center">
+            <div class="fiche-image-cadre">
+                <img src="@imageSrc" alt="@Model.Produit.Nom" class="img-fluid" style="max-height: 280px;" />
+            </div>
+        </div>
+        <div class="col-md-7">
+            <span class="badge-categorie mb-2 d-inline-block">@Model.Produit.Categorie</span>
+            <h1 class="h3 fw-bold mb-2">@Model.Produit.Nom</h1>
+
+            <div class="fs-2 fw-bold text-dark mb-3">
+                @Model.Produit.Prix.ToString("0.00") <span class="fs-5 text-muted">DH</span>
+            </div>
+
+            <p class="text-secondary mb-3">
+                @(string.IsNullOrWhiteSpace(Model.Produit.Description)
+                    ? "Article disponible dans notre boutique e-commerce avec expédition rapide partout au Maroc."
+                    : Model.Produit.Description)
+            </p>
+
+            <div class="mb-4">
+                @if (Model.Produit.EstDisponible())
+                {
+                    <span class="badge-stock-ok">En stock (@Model.Produit.Stock unité(s) disponible(s))</span>
+                }
+                else
+                {
+                    <span class="badge-stock-rupture">Actuellement en rupture de stock</span>
+                }
+                <div class="small text-success mt-2">
+                    Livraison gratuite sur votre 1ère commande ou dès 500 DH d'achats.
+                </div>
+            </div>
+
+            @if (Model.Produit.EstDisponible())
+            {
+                <form method="post" asp-page-handler="AjouterAuPanier" asp-route-id="@Model.Produit.Id" class="row g-2 align-items-end">
+                    <div class="col-sm-3">
+                        <label asp-for="Quantite" class="form-label fw-semibold">Quantité</label>
+                        <input asp-for="Quantite" type="number" min="1" max="@Model.Produit.Stock" class="form-control" />
+                    </div>
+                    <div class="col-sm-9 d-flex flex-wrap gap-2">
+                        <button type="submit" name="action" value="ajouter" class="btn btn-amazon-primary px-4">
+                            Ajouter au panier
+                        </button>
+                        <button type="submit" name="action" value="commander" class="btn btn-amazon-accent px-4">
+                            Ajouter et voir le panier
+                        </button>
+                    </div>
+                </form>
+            }
+
+            <div class="mt-4 pt-3 border-top">
+                <a asp-page="/Index" class="btn btn-outline-secondary btn-sm">&larr; Retour à la boutique</a>
+            </div>
+        </div>
+    </div>
+</div>
